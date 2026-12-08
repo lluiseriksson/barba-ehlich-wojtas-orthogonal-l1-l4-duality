@@ -211,6 +211,35 @@ def test_table_numerical_precision_6dp():
     assert f"{24.0 * math.sqrt(3.0) + 2.0 * math.sqrt(26.0):.6f}" == "51.767258"
     assert f"{14.0 * math.sqrt(13.0):.6f}" == "50.477718"
     assert f"{20.0 * math.sqrt(20.0) + 2.0 * math.sqrt(42.0):.6f}" == "102.404200"
+    assert f"{math.sqrt(17.0) + 16.0 * math.sqrt(2.0):.6f}" == "26.750523"
+    assert f"{24.0 * math.sqrt(3.0):.6f}" == "41.569219"
+
+
+def test_n6_ew_sign_permutation_uniqueness_exhaustive():
+    """Verify exhaustively over all 2^6 = 64 vectors in {+-1}^6 that A^T v = 0 admits
+    only the 6 signed columns of B = [J_3; 2 I_3 - J_3], confirming uniqueness of S_6 and Q_6."""
+    A = np.array([
+        [-1, 1, 1],
+        [1, -1, 1],
+        [1, 1, -1],
+        [1, 1, 1],
+        [1, 1, 1],
+        [1, 1, 1],
+    ], dtype=int)
+    orth_vecs = []
+    for mask in range(64):
+        v = np.array([1 if (mask >> i) & 1 else -1 for i in range(6)], dtype=int)
+        if np.all(A.T @ v == 0):
+            orth_vecs.append(tuple(int(x) for x in v))
+    assert len(orth_vecs) == 6
+    pos_top = [v for v in orth_vecs if v[0] == 1]
+    assert len(pos_top) == 3
+    # Confirm every pair has inner product +2 and top block is (1,1,1)
+    for v in pos_top:
+        assert v[:3] == (1, 1, 1)
+        assert sum(v[3:]) == -1
+    B = np.array(pos_top, dtype=int).T
+    assert np.array_equal(B.T @ B, 4 * np.eye(3, dtype=int) + 2 * np.ones((3, 3), dtype=int))
 
 
 def test_lean_file_zero_sorry_and_32_axiom_audits():

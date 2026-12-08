@@ -47,8 +47,8 @@ def make_fig1_four_residue_l1_defects():
     ax1.axhline(0.0, color="#64748b", lw=1.1, ls=":", label=r"$N \equiv 0(\mathrm{mod}\;4)$ Hadamard ($0$ defect)")
 
     # Highlight exact saturators & Belevitch obstruction at N=22
-    ax1.scatter([5, 13, 25], [5**1.5 - 11, 13**1.5 - (5 + 24 * math.sqrt(3)), 25**1.5 - (7 + 24 * math.sqrt(24))],
-                s=75, color="#1d4ed8", marker="*", zorder=7, label=r"Exact Barba saturators ($N=5, 13, 25$)")
+    ax1.scatter([5, 13], [5**1.5 - 11, 13**1.5 - (5 + 24 * math.sqrt(3))],
+                s=75, color="#1d4ed8", marker="*", zorder=7, label=r"Exact Barba saturators ($N=5, 13$)")
     ax1.scatter([6, 10, 14], [6**1.5 - (8 + 2 * math.sqrt(10)), 10**1.5 - 22 * math.sqrt(2), 14**1.5 - (24 * math.sqrt(3) + 2 * math.sqrt(26))],
                 s=65, color="#dc2626", marker="D", zorder=7, label=r"Exact EW saturators ($N=6, 10, 14$)")
     d22 = 22**1.5 - (20 * math.sqrt(20) + 2 * math.sqrt(42))
@@ -72,7 +72,7 @@ def make_fig1_four_residue_l1_defects():
 
     ax2.plot(ds, cs, "o:", color="#64748b", lw=1.4, ms=4.0, label=r"Cauchy-Schwarz $\sqrt{N}$")
     ax2.plot(ds, barba_avg, "d--", color="#1d4ed8", lw=1.6, ms=4.4, label=r"Odd Barba ceiling (unreachable for $N \equiv 3(\mathrm{mod}\;4)$)")
-    ax2.plot(ds, hz, "s-", color="#0f766e", lw=2.1, ms=5.0, label=r"Hadamard-core $\frac{1}{N}\|O_N^*\|_1 = \frac{1+(N-1)\sqrt{N+1}}{N}$")
+    ax2.plot(ds, hz, "s-", color="#0f766e", lw=2.1, ms=5.0, label=r"Hadamard-core $\|O_N^*\|_1/N = (1+(N-1)\sqrt{N+1})/N$")
 
     # Mark exact rational L4 dimensions s = m^2 -> N = 3, 15, 35
     ax2.scatter([3, 15, 35], [5 / 3, 57 / 15, (1 + 34 * 6) / 35], s=85, color="#dc2626", marker="*", zorder=7,
@@ -107,9 +107,9 @@ def make_fig2_o6_bifurcation_and_l4_landscape():
         l1_r.append(float(np.sum(np.abs(O))))
     ax1.scatter(l4_r, l1_r, s=7, alpha=0.30, color="#475569", edgecolors="none", zorder=2, label=r"Haar $\mathrm{O}(6)$ matrices (1,500)")
 
-    # Exact Holder lower curve ||O||_1 <= (6^3 / ||O||_4^4)^{1/2} -> ||O||_4^4 >= 216 / ||O||_1^2
+    # Exact Holder lower bound ||O||_2^2 <= ||O||_1^{2/3} (||O||_4^4)^{1/3} => ||O||_1 >= sqrt(216 / ||O||_4^4)
     xs = np.linspace(1.0, 2.5, 300)
-    ax1.plot(xs, np.sqrt(216.0 / xs), color="#64748b", lw=1.4, ls="--", label=r"Hölder envelope $\sqrt{216/\|O\|_4^4}$")
+    ax1.plot(xs, np.sqrt(216.0 / xs), color="#64748b", lw=1.4, ls="--", label=r"Hölder lower bound $\|O\|_1 \geq \sqrt{216/\|O\|_4^4}$")
     ew6_l1 = 8.0 + 2.0 * math.sqrt(10.0)
     ew6_l4 = (401.0 - 40.0 * math.sqrt(10.0)) / 225.0
     c6_l1 = 6.0 * math.sqrt(5.0)
@@ -118,7 +118,7 @@ def make_fig2_o6_bifurcation_and_l4_landscape():
     ax1.axvline(c6_l4, color="#1d4ed8", lw=1.4, ls=":", label=r"Conference $\ell^4$ value $6/5 = 1.2$")
 
     ax1.scatter([ew6_l4], [ew6_l1], s=95, color="#dc2626", marker="*", zorder=8, label=r"EW polar $Q_6$: $(1.2200, 14.3246)$ ($\max \ell^1$)")
-    ax1.scatter([c6_l4], [c6_l1], s=75, color="#1d4ed8", marker="D", zorder=8, label=r"Conference $C_6/\sqrt{5}$: $(1.2000, 13.4164)$ ($\min \ell^4$)")
+    ax1.scatter([c6_l4], [c6_l1], s=75, color="#1d4ed8", marker="D", zorder=8, label=r"Conference $C_6/\sqrt{5}$: $(1.2000, 13.4164)$ (local $\min \ell^4$)")
     ax1.scatter([11.0 / 9.0], [5.0 * math.sqrt(2.0) * 2.0], s=60, color="#059669", marker="^", zorder=7,
                 label=r"$(H_2/\sqrt{2}) \otimes G_3$: $(11/9, 10\sqrt{2})$")
 
