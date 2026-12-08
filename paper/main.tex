@@ -1,0 +1,462 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=teal!70!black,
+  urlcolor=blue!60!black,
+  pdftitle={Universal Barba-Ehlich-Wojtas Orthogonal L1 Ceilings, Pinching-Hermite Nuclear Duality, Hadamard-Core Polar Laws, and the N=6 L1-vs-L4 Bifurcation on O(N)},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Ort}{\mathrm{O}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\mathrm{Sym}}
+
+\title{\bfseries Universal Barba--Ehlich--Wojtas Orthogonal $\ell^1$ Ceilings,\\
+Pinching--Hermite Nuclear Duality, Hadamard-Core Polar Laws,\\
+and the $N = 6$ $\ell^1$-vs.-$\ell^4$ Bifurcation on $\Ort(N)$}
+
+\author{Lluis Eriksson\\[4pt]
+\small Independent Researcher, Eriksson Lab\\
+\small \texttt{https://airr.science}}
+
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hadamard's 1893 maximal-determinant problem and its classical non-multiple-of-$4$ refinements by Barba (1933), Ehlich (1964), and Wojtas (1964) govern the maximum volume of a $\{\pm 1\}$-polytope in $\R^N$. Independently, quantifying flatness and non-stabilizer quantum gate magic on the real orthogonal group $\Ort(N)$ asks for the extremal entrywise norms $\max_{O \in \Ort(N)} \|O\|_1$ and $\min_{O \in \Ort(N)} \|O\|_4^4$, where Cauchy--Schwarz gives $\|O\|_1 \le N^{3/2}$ and $\|O\|_4^4 \ge 1$ with simultaneous saturation iff a real Hadamard matrix $H_N$ exists ($N \in \{1, 2\}$ or $4 \mid N$). Via von Neumann trace duality $\|O\|_1 = \Tr(\sgn(O)^T O) \le \|\sgn(O)\|_*$, we uncover an exact Schatten-$1$ bridge uniting the Barba--Ehlich--Wojtas determinant theory with the $\ell^1$/$\ell^4$ geometry of $\Ort(N)$ across all four residue classes modulo $4$.
+
+First, combining an elementary four-factor Hermite quartic spectral certificate $P(u) - u = \frac{(u-a)^2(b-u)(u+2a+b)}{2a(a+b)^2} \ge 0$ on $[0, b]$ with Cauchy--Schwarz monotonicity above $b$, we prove unconditionally that for \emph{every odd} $N \ge 3$,
+\[
+  \max_{O \in \Ort(N)} \|O\|_1 \;\le\; \max_{S \in \{\pm 1\}^{N \times N}} \|S\|_* \;\le\; \sqrt{2N - 1} + (N - 1)\sqrt{N - 1} \;<\; N^{3/2},
+\]
+with exact squared gap $(3N-2)^2 - 4(N-1)(2N-1) = N^2 > 0$. Equality holds iff $S$ is a Barba matrix ($S^T S = (N-1)I_N + J_N$), forcing $2N - 1 = k^2$ to be an odd perfect square ($N = \frac{k^2+1}{2} \equiv 1 \pmod 4$: $N = 5, 13, 25, \dots$) and strictly obstructing saturation for \emph{every} $N \equiv 3 \pmod 4$. We prove that the polar factor $Q(S) = S(S^T S)^{-1/2}$ of every Barba matrix strictly preserves all $N^2$ signs of $S$, giving exact global $\ell^1$-maxima at $N = 5$ (Grover reflection $G_5 = \frac{2}{5}J_5 - I_5$, $\|G_5\|_1 = 11$) and $N = 13$ (projective plane $\mathrm{PG}(2,3)$, $\|Q_{13}\|_1 = 5 + 24\sqrt{3}$). Second, for \emph{every} $N \equiv 2 \pmod 4$ ($N \ge 2$), combining $\F_2$-parity bipartition, Bhatia's pinching inequality $\Tr(G^{1/2}) \le \Tr(G_{AA}^{1/2}) + \Tr(G_{BB}^{1/2})$, block Hermite certification, and equal-split concavity yields the seven-line unconditional ceiling
+\[
+  \max_{O \in \Ort(N)} \|O\|_1 \;\le\; \max_{S \in \{\pm 1\}^{N \times N}} \|S\|_* \;\le\; (N - 2)\sqrt{N - 2} + 2\sqrt{2N - 2} \;<\; N^{3/2} \quad (N \ge 6),
+\]
+with exact squared gap $(3N-4)^2 - 8(N-1)(N-2) = N^2 > 0$. Saturation is explicitly achieved with $100\%$ polar sign preservation at $N = 6$ ($8 + 2\sqrt{10}$), $N = 10$ ($22\sqrt{2}$ via $\frac{1}{\sqrt{2}}H_2 \otimes G_5$), and $N = 14$ ($24\sqrt{3} + 2\sqrt{26}$ coupling $J_7 - 2I_7$ with the Fano core $K_7$), while the Hasse--Witt invariant $\varepsilon_p(M_m \oplus M_m) = (2N-2, -1)_p$ proves that saturation requires $2N - 2$ to be a sum of two squares, strictly obstructing $N = 22$ ($2N - 2 = 42 = 2\cdot 3\cdot 7$). Third, for every $N = 4s - 1$ admitting a Hadamard matrix $H_{N+1}$, the polar factor of the Hadamard core $K_N$ has closed form $O_N^\star = \frac{1}{2\sqrt{s}}K_N + \frac{1-2\sqrt{s}}{2\sqrt{s}N}J_N \in \Ort(N)$, strictly preserves all $N^2$ signs for every $s \ge 1$, achieves normalized $\ell^1$-norm $\frac{1}{N}\|O_N^\star\|_1 = \frac{1+(N-1)\sqrt{N+1}}{N}$---identical to the universal Hermite--Zauner ceiling of odd-dimensional discrete Wigner mana---and satisfies an exact closed-form $\ell^4$-law yielding $\frac{11}{9}$ ($N=3$), $\frac{76-12\sqrt{2}}{49}$ ($N=7$), $\frac{493-40\sqrt{3}}{363}$ ($N=11$), and $\frac{57}{50}$ ($N=15$, rational $2$-qubit dimension). Fourth, we prove that while $\ell^1$-maximization and $\ell^4$-minimization coincide on $\Ort(N)$ for $N \in \{2,3,4,5\}$, they bifurcate strictly at $N = 6$ (and $N = 10, 14$) between Ehlich--Wojtas polar matrices and conference matrices $C_N/\sqrt{N-1}$, and certify strict local $\ell^4$-rigidity via exact positive-definite Riemannian Hessian spectra on $\so(N)$: $G_5 \mapsto \{\frac{4}{5}^{[6]}, \frac{56}{25}^{[4]}\}$, $C_6/\sqrt{5} \mapsto \{\frac{4}{25}^{[5]}, \frac{8}{5}^{[10]}\}$, and $O_7^\star$ ($21/21$ positive $\mathrm{LDL}^T$ pivots in $\Q(\sqrt{2})$). All identities are formally verified in standalone zero-import Lean~4.36.0 ($32$ theorems, zero \texttt{sorry}, zero \texttt{Classical.choice}) and an AST-audited zero-float exact-$\Q$ and quadratic/biquadratic number-field suite.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\Ort(N) = \{O \in \R^{N \times N} : O^T O = I_N\}$ denote the real orthogonal group. Measuring how ``flat'' (delocalized) an orthogonal matrix can be across its $N^2$ entries leads to two canonical entrywise variational problems:
+\begin{equation}\label{eq:intro-problems}
+  L_1(N) \;\coloneqq\; \max_{O \in \Ort(N)} \|O\|_1 = \max_{O \in \Ort(N)} \sum_{i,j=1}^N |O_{ij}|, \qquad
+  L_4(N) \;\coloneqq\; \min_{O \in \Ort(N)} \|O\|_4^4 = \min_{O \in \Ort(N)} \sum_{i,j=1}^N O_{ij}^4.
+\end{equation}
+By Cauchy--Schwarz on the $N^2$ entries with $\sum_{i,j} O_{ij}^2 = N$, one has the universal bounds $L_1(N) \le N^{3/2}$ and $L_4(N) \ge 1$, with equality in either bound if and only if $|O_{ij}| = N^{-1/2}$ for all $i,j$, i.e.\ $\sqrt{N}\,O \in \{\pm 1\}^{N \times N}$ is a real Hadamard matrix~\cite{Hadamard1893,Horadam2007}. Necessary divisibility conditions force $N \in \{1, 2\}$ or $N \equiv 0 \pmod 4$.
+
+When $N \not\equiv 0 \pmod 4$ ($N \ge 3$), exact flatness is combinatorially obstructed. Beyond classical matrix analysis and signal processing, these obstructions have recently emerged at the heart of quantum resource theory: the non-identity Pauli transfer matrix $R_U$ of any $n$-qubit unitary gate lies in $\SO(4^n - 1)$ with order $N = 4^n - 1 \equiv 3 \pmod 4$, so $L_4(4^n - 1)$ bounds the $2$-stabilizer R\'enyi gate magic $M_2(U) = -\log_2\bigl(d^{-2}(1 + \|R_U\|_4^4)\bigr)$~\cite{Eriksson2026UnitaryMagic}; the two-qubit adjoint isomorphism $\mathrm{SU}(4)/\{\pm I_4\} \cong \SO(6)$ links $L_4(6)$ directly to two-qubit Clifford Schur--Weyl commutators~\cite{Eriksson2026SO6Clifford}; and in odd-dimensional discrete phase space, the average unitary gate mana is governed by $\|W_U\|_1$ on $\SO(d^2)$~\cite{Eriksson2026WignerHermite}.
+
+A remarkably simple bridge connects $L_1(N)$ to the classical theory of $\{\pm 1\}$ sign matrices. For any $O \in \Ort(N)$, let $S = \sgn(O) \in \{\pm 1\}^{N \times N}$ (assigning $+1$ to any zero entry). By von Neumann's trace inequality~\cite{vonNeumann1937,Bhatia1997},
+\begin{equation}\label{eq:vn-bridge}
+  \|O\|_1 \;=\; \Tr(S^T O) \;\le\; \max_{Q \in \Ort(N)} \Tr(S^T Q) \;=\; \|S\|_* \;=\; \sum_{k=1}^N \sigma_k(S),
+\end{equation}
+where $\|S\|_* = \Tr\bigl((S^T S)^{1/2}\bigr)$ is the nuclear (Schatten-$1$) norm and $\sigma_1(S) \ge \dots \ge \sigma_N(S) \ge 0$ are the singular values of $S$. Defining the \emph{sign nuclear ceiling}
+\begin{equation}\label{eq:nu-def}
+  \nu_*(N) \;\coloneqq\; \max_{S \in \{\pm 1\}^{N \times N}} \|S\|_*,
+\end{equation}
+inequality~\eqref{eq:vn-bridge} yields $L_1(N) \le \nu_*(N)$ for every $N \ge 1$. Crucially, whenever a maximizing sign matrix $S \in \{\pm 1\}^{N \times N}$ is nonsingular and its orthogonal polar factor $Q(S) = S(S^T S)^{-1/2} \in \Ort(N)$ \emph{preserves every sign of $S$} (i.e.\ $S_{ij} Q(S)_{ij} \ge 0$ for all $i,j$), we obtain exact simultaneous evaluation:
+\begin{equation}\label{eq:polar-exact}
+  \|Q(S)\|_1 \;=\; \Tr\bigl(S^T Q(S)\bigr) \;=\; \|S\|_* \;=\; \nu_*(N) \;=\; L_1(N).
+\end{equation}
+
+In Hadamard's maximal-determinant problem, one maximizes $\log|\det S|$ (equivalently $\frac{1}{2}\sum_{k=1}^N \log \lambda_k(S^T S)$) over $S \in \{\pm 1\}^{N \times N}$, where $\lambda_k(G)$ are the eigenvalues of the integer Gram matrix $G = S^T S$. Barba~\cite{Barba1933} (odd $N$) and Ehlich~\cite{Ehlich1964} and Wojtas~\cite{Wojtas1964} ($N \equiv 2 \pmod 4$) established the sharp determinant ceilings $\det(G) \le (2N-1)(N-1)^{N-1}$ and $\det(G) \le (2N-2)^2(N-2)^{N-2}$, respectively. Because $t \mapsto \sqrt{t}$ shares the strict concavity and positive third derivative of $t \mapsto \log t$, one naturally asks whether the \emph{exact same} extremal Gram spectra govern the Schatten-$1$ norm $\nu_*(N) = \max_S \sum_k \sqrt{\lambda_k(S^T S)}$, and hence $L_1(N)$ on $\Ort(N)$.
+
+\paragraph{Summary of main results.}
+We answer this question in full across all four residue classes modulo $4$, establishing four main theorems:
+\begin{itemize}
+  \item \textbf{Theorem~\ref{thm:barba-hermite} (Universal Odd-$N$ Barba--Hermite Ceiling \& Diophantine Obstruction):} For every odd $N \ge 3$, $L_1(N) \le \nu_*(N) \le \sqrt{2N-1} + (N-1)\sqrt{N-1} < N^{3/2}$, proved in six lines via a Hermite quartic spectral certificate and Cauchy--Schwarz monotonicity. Equality holds iff $S$ is a Barba matrix ($S^T S = (N-1)I_N + J_N$), which requires $2N - 1 = k^2$ to be an odd perfect square ($N = \frac{k^2+1}{2} \equiv 1 \pmod 4$) and thus strictly forbids saturation for \emph{every} $N \equiv 3 \pmod 4$. We prove that the polar factor $Q(S)$ of every Barba matrix preserves all $N^2$ signs, certifying exact global maxima $L_1(5) = \nu_*(5) = 11$ (Grover reflection $G_5 = \frac{2}{5}J_5 - I_5$) and $L_1(13) = \nu_*(13) = 5 + 24\sqrt{3}$ (via the projective plane $\mathrm{PG}(2,3)$).
+  \item \textbf{Theorem~\ref{thm:ew-pinching} (Universal $N \equiv 2 \pmod 4$ Ehlich--Wojtas Pinching--Hermite Ceiling \& Belevitch Obstruction at $N = 22$):} For every $N \equiv 2 \pmod 4$, combining $\F_2$-parity bipartition, Bhatia's pinching inequality $\Tr(G^{1/2}) \le \Tr(G_{AA}^{1/2}) + \Tr(G_{BB}^{1/2})$, block Hermite certification, and equal-split concavity proves in seven lines that $L_1(N) \le \nu_*(N) \le (N-2)\sqrt{N-2} + 2\sqrt{2N-2} < N^{3/2}$ ($N \ge 6$). Saturation is achieved with $100\%$ polar sign preservation at $N = 6$ ($8+2\sqrt{10}$), $N = 10$ ($22\sqrt{2}$ via $\frac{1}{\sqrt{2}}H_2 \otimes G_5$), and $N = 14$ ($24\sqrt{3}+2\sqrt{26}$ coupling $J_7-2I_7$ with the Fano core $K_7$). Conversely, the Hasse--Witt invariant $\varepsilon_p(M_m \oplus M_m) = (2N-2, -1)_p$ proves that saturation requires $2N - 2$ to be a sum of two integer squares, making $N = 22$ ($2N - 2 = 42 = 2\cdot 3\cdot 7$) the minimal arithmetically obstructed $N \equiv 2 \pmod 4$ dimension.
+  \item \textbf{Theorem~\ref{thm:hadamard-core} (Universal $N = 4s - 1$ Hadamard-Core Polar Law \& Hermite--Zauner Correspondence):} For every $N = 4s - 1$ admitting a Hadamard matrix $H_{N+1}$, the polar factor of the normalized core $K_N$ has closed form $O_N^\star = \frac{1}{2\sqrt{s}}K_N + \frac{1-2\sqrt{s}}{2\sqrt{s}N}J_N \in \Ort(N)$, strictly preserves all $N^2$ signs for all $s \ge 1$, attains $\frac{1}{N}\|O_N^\star\|_1 = \frac{1+(N-1)\sqrt{N+1}}{N}$---matching identically the universal Hermite--Zauner pure-state ceiling of odd-dimensional Wigner mana~\cite{Eriksson2026WignerHermite}---and satisfies an exact closed-form $\ell^4$-law yielding $\frac{11}{9}$ ($N=3$), $\frac{76-12\sqrt{2}}{49}$ ($N=7$), $\frac{493-40\sqrt{3}}{363}$ ($N=11$), and $\frac{57}{50}$ ($N=15$). For $N = 3$, a Gram $+16$ Frobenius-jump argument proves $L_1(3) = \nu_*(3) = 5$ purely algebraically without enumeration.
+  \item \textbf{Theorem~\ref{thm:bifurcation-hessian} (The $N = 6$ $\ell^1$-vs.-$\ell^4$ Bifurcation \& Exact Riemannian Hessian Rigidity):} Whereas the same extremizer optimizes both $L_1(N)$ and $L_4(N)$ for $N \in \{2,3,4,5\}$ ($H_2/\sqrt{2}, G_3, H_4/2, G_5$), $\ell^1$-maximization and $\ell^4$-minimization bifurcate strictly at $N = 6, 10, 14$: e.g.\ at $N = 6$, the Ehlich--Wojtas polar matrix $Q_6$ attains the global maximum $\|Q_6\|_1 = 8+2\sqrt{10} > 6\sqrt{5} = \|C_6/\sqrt{5}\|_1$ while incurring strictly higher $\|Q_6\|_4^4 = \frac{401-40\sqrt{10}}{225} > \frac{6}{5} = \|C_6/\sqrt{5}\|_4^4$. Moreover, exact Riemannian Hessians on $\so(N)$ certify strict local $\ell^4$-rigidity of $G_5$ ($\{\frac{4}{5}^{[6]}, \frac{56}{25}^{[4]}\} > 0$), $C_6/\sqrt{5}$ ($\{\frac{4}{25}^{[5]}, \frac{8}{5}^{[10]}\} > 0$), and $O_7^\star$ ($21/21$ positive $\mathrm{LDL}^T$ pivots in $\Q(\sqrt{2})$).
+\end{itemize}
+
+\section{The Hermite Quartic Spectral Certificate}
+
+Every sharp Schatten-$1$ ceiling in this paper flows from a single elementary quartic polynomial identity applied to the singular values $u_k = \sqrt{\lambda_k} \ge 0$ of a positive semidefinite Gram matrix $G = S^T S$.
+
+\begin{lemma}[Hermite Quartic Spectral Certificate]\label{lem:hermite-spectral}
+Let $m \ge 2$ be an integer, and let $0 < a < b$. For any eigenvalues $\lambda_1, \dots, \lambda_m \ge 0$ satisfying
+\begin{equation}\label{eq:hermite-moments}
+  \sum_{k=1}^m \lambda_k = (m - 1)a^2 + b^2, \qquad
+  \sum_{k=1}^m \lambda_k^2 \ge (m - 1)a^4 + b^4,
+\end{equation}
+we have the unconditional spectral bound
+\begin{equation}\label{eq:hermite-spectral-bound}
+  \sum_{k=1}^m \sqrt{\lambda_k} \;\le\; (m - 1)a + b,
+\end{equation}
+with equality if and only if the multiset $\{\lambda_1, \dots, \lambda_m\}$ equals $\{b^2,\; a^2, \dots, a^2\}$ ($b^2$ with multiplicity $1$ and $a^2$ with multiplicity $m - 1$).
+\end{lemma}
+
+\begin{proof}
+Let $u_k \coloneqq \sqrt{\lambda_k} \ge 0$ and set $S_2 \coloneqq \sum_{k=1}^m u_k^2 = (m-1)a^2 + b^2$. We treat two exhaustive cases depending on $u_{\max} \coloneqq \max_k u_k$.
+
+\smallskip\noindent\textbf{Case 1: $u_{\max} \le b$.}
+Define the even quartic polynomial
+\begin{equation}\label{eq:hermite-poly}
+  P(u) \;\coloneqq\; \frac{a^2 b(2a + b) + (3a^2 + 2ab + b^2) u^2 - u^4}{2a(a + b)^2}.
+\end{equation}
+Direct polynomial expansion yields the exact four-factor identity
+\begin{equation}\label{eq:hermite-four-factor}
+  P(u) - u \;=\; \frac{(u - a)^2\,(b - u)\,(u + 2a + b)}{2a(a + b)^2} \;\ge\; 0 \qquad \forall u \in [0, b],
+\end{equation}
+with equality on $[0, b]$ if and only if $u \in \{a, b\}$. Summing $u_k \le P(u_k)$ over $k = 1, \dots, m$ and using $\sum u_k^2 = (m-1)a^2 + b^2$, $\sum u_k^4 \ge (m-1)a^4 + b^4$, and the negative coefficient $-\frac{1}{2a(a+b)^2} < 0$ of $u^4$, we obtain
+\begin{align*}
+  \sum_{k=1}^m u_k \;\le\; \sum_{k=1}^m P(u_k)
+  &\le \frac{m\,a^2 b(2a+b) + (3a^2 + 2ab + b^2)\bigl((m-1)a^2 + b^2\bigr) - \bigl((m-1)a^4 + b^4\bigr)}{2a(a+b)^2} \\
+  &= \frac{2a(a+b)^2\bigl((m-1)a + b\bigr)}{2a(a+b)^2} \;=\; (m - 1)a + b.
+\end{align*}
+Equality holds iff $u_k \in \{a, b\}$ for all $k$ and $\sum u_k^2 = (m-1)a^2 + b^2$; since $b^2 > a^2$, this uniquely fixes one coordinate equal to $b$ and $m - 1$ coordinates equal to $a$.
+
+\smallskip\noindent\textbf{Case 2: $u_{\max} > b$.}
+Relabel so that $\lambda_1 = s > b^2$. Applying Cauchy--Schwarz to the remaining $m - 1$ nonnegative numbers $\sqrt{\lambda_2}, \dots, \sqrt{\lambda_m}$ (whose squares sum to $S_2 - s$) gives
+\[
+  \sum_{k=1}^m \sqrt{\lambda_k} \;\le\; \sqrt{s} + \sqrt{(m - 1)(S_2 - s)} \;\eqqcolon\; \phi(s).
+\]
+Observe that $S_2 / m = a^2 + \frac{b^2 - a^2}{m} < b^2$ (since $a < b$ and $m \ge 2$). On the interval $(S_2 / m,\; S_2)$, the derivative
+\[
+  \phi'(s) = \frac{1}{2\sqrt{s}} - \frac{\sqrt{m - 1}}{2\sqrt{S_2 - s}}
+\]
+is strictly negative because $S_2 - s < (m - 1)s \iff S_2 < m s$. Since $s > b^2 > S_2 / m$, we obtain strict inequality:
+\[
+  \sum_{k=1}^m \sqrt{\lambda_k} \;\le\; \phi(s) \;<\; \phi(b^2) \;=\; b + \sqrt{(m - 1)\cdot(m - 1)a^2} \;=\; (m - 1)a + b. \qedhere
+\]
+\end{proof}
+
+Note that Case~2 eliminates any upper bound on $\lambda_{\max}$ cleanly: no auxiliary truncation of the spectrum is needed.
+
+\section{Universal Odd-$N$ Barba--Hermite Ceiling and Diophantine Obstruction}
+
+\begin{theorem}[Universal Odd-$N$ Barba--Hermite Ceiling]\label{thm:barba-hermite}
+Let $N \ge 3$ be any odd integer.
+\begin{enumerate}
+  \item[(a)] \textbf{Unconditional Schatten-$1$ and orthogonal $\ell^1$ ceiling:} For every $S \in \{\pm 1\}^{N \times N}$ and every $O \in \Ort(N)$,
+  \begin{equation}\label{eq:barba-ceiling}
+    \|O\|_1 \;\le\; \nu_*(N) \;\le\; \sqrt{2N - 1} + (N - 1)\sqrt{N - 1} \;<\; N^{3/2},
+  \end{equation}
+  with strict sharpening over $N^{3/2}$ governed by the exact squared identity $(3N - 2)^2 - 4(N - 1)(2N - 1) = N^2 > 0$.
+  \item[(b)] \textbf{Diophantine saturation criterion:} Equality $\|S\|_* = \sqrt{2N-1} + (N-1)\sqrt{N-1}$ holds if and only if $S^T S$ is sign-equivalent to the Barba Gram matrix $(N-1)I_N + J_N$ (equivalently, $S$ achieves Barba's maximal determinant $\sqrt{2N-1}(N-1)^{(N-1)/2}$~\cite{Barba1933}). This forces $2N - 1 = k^2$ to be an odd perfect square ($N = \frac{k^2+1}{2} \equiv 1 \pmod 4$: $N = 5, 13, 25, 41, \dots$). In particular, \emph{strict inequality holds for every $N \equiv 3 \pmod 4$}.
+  \item[(c)] \textbf{Universal polar sign preservation and explicit saturators:} Whenever a Barba matrix $S \in \{\pm 1\}^{N \times N}$ ($S^T S = (N-1)I_N + J_N$, $S J_N = k J_N$, $k = \sqrt{2N-1}$) exists, its orthogonal polar factor
+  \begin{equation}\label{eq:barba-polar}
+    Q(S) \;=\; \frac{1}{\sqrt{N - 1}}\,S + \frac{\sqrt{N - 1} - k}{N\sqrt{N - 1}}\,J_N \;\in\; \Ort(N)
+  \end{equation}
+  strictly preserves every sign of $S$ ($S_{ij} Q(S)_{ij} > 0$ for all $i,j$), proving $L_1(N) = \nu_*(N) = \sqrt{2N-1} + (N-1)\sqrt{N-1}$. Explicitly:
+  \begin{itemize}
+    \item $N = 5$ ($k = 3$): $S_5 = J_5 - 2I_5$ yields the Grover reflection $Q(S_5) = G_5 = \frac{2}{5}J_5 - I_5$, giving exact $L_1(5) = \nu_*(5) = 11$ and $\|G_5\|_4^4 = \frac{29}{25}$.
+    \item $N = 13$ ($k = 5$): With $M_{13}$ the circulant incidence matrix of the projective plane $\mathrm{PG}(2,3)$ (difference set $D = \{0,1,3,9\} \bmod 13$), $S_{13} = J_{13} - 2M_{13}$ satisfies $S_{13}^T S_{13} = 12 I_{13} + J_{13}$ and $Q(S_{13}) \in \Ort(13)$ preserves all $169$ signs, giving exact $L_1(13) = \nu_*(13) = 5 + 24\sqrt{3} \approx 46.569219$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Let $S \in \{\pm 1\}^{N \times N}$ with $N \ge 3$ odd, and set $G \coloneqq S^T S$. Each diagonal entry is $G_{ii} = N$, while each off-diagonal entry $G_{ij} = \sum_{r=1}^N S_{ri} S_{rj} \equiv N \equiv 1 \pmod 2$ is an odd integer, hence $|G_{ij}| \ge 1$ for all $i \neq j$. Therefore the eigenvalues $\lambda_1, \dots, \lambda_N \ge 0$ of $G$ satisfy
+\[
+  \sum_{k=1}^N \lambda_k = \Tr(G) = N^2, \qquad
+  \sum_{k=1}^N \lambda_k^2 = \Tr(G^2) = \sum_{i,j=1}^N G_{ij}^2 \ge N^3 + N(N - 1) = N^3 + N^2 - N.
+\]
+Setting $m = N$, $a = \sqrt{N - 1}$, and $b = \sqrt{2N - 1}$ ($0 < a < b$), direct algebra verifies $(N-1)a^2 + b^2 = (N-1)^2 + (2N-1) = N^2$ and $(N-1)a^4 + b^4 = (N-1)^3 + (2N-1)^2 = N^3 + N^2 - N$. Applying Lemma~\ref{lem:hermite-spectral} together with~\eqref{eq:vn-bridge} immediately yields $\|O\|_1 \le \nu_*(N) \le \sqrt{2N-1} + (N-1)\sqrt{N-1}$. Strict sharpening over $N^{3/2}$ is equivalent to
+\[
+  \bigl(\sqrt{2N-1} + (N-1)\sqrt{N-1}\bigr)^2 < N^3
+  \;\Longleftrightarrow\; 2\sqrt{(N-1)(2N-1)} < 3N - 2,
+\]
+and squaring both positive sides leaves $(3N-2)^2 - 4(N-1)(2N-1) = N^2 > 0$.
+
+(b) By Lemma~\ref{lem:hermite-spectral}, equality requires both $\Tr(G^2) = N^3 + N^2 - N$ (forcing $G_{ij} \in \{\pm 1\}$ for all $i \neq j$) and $\operatorname{spec}(G) = \{(2N-1)^{[1]},\; (N-1)^{[N-1]}\}$. Thus $G - (N-1)I_N$ is a rank-$1$ symmetric matrix with diagonal $1$ and off-diagonal entries $\pm 1$, so $G - (N-1)I_N = v v^T$ for some $v \in \{\pm 1\}^N$; conjugating $G$ by $\diag(v)$ yields $(N-1)I_N + J_N$. Since $\det(S)^2 = \det(G) = (2N-1)(N-1)^{N-1}$ and $N - 1$ is even, $(N-1)^{(N-1)/2} \in \Z$, forcing $2N - 1 = k^2$ to be an odd perfect square. Since every odd square satisfies $k^2 \equiv 1 \pmod 8$, we obtain $2N \equiv 2 \pmod 8$, i.e.\ $N \equiv 1 \pmod 4$. For every $N = 4s - 1 \equiv 3 \pmod 4$, $2N - 1 = 8s - 3 \equiv 5 \pmod 8$ is never a square, proving strict inequality.
+
+(c) If $S^T S = (N-1)I_N + J_N$ with $S J_N = k J_N$ ($k = \sqrt{2N-1}$), then on the orthogonal decomposition $\R^N = \R\mathbf{1} \oplus \mathbf{1}^\perp$ we have
+\[
+  (S^T S)^{-1/2} = \frac{1}{\sqrt{N - 1}}\left(I_N - \frac{1}{N}J_N\right) + \frac{1}{k}\cdot\frac{1}{N}J_N.
+\]
+Right-multiplying $S$ and using $S J_N = k J_N$ gives~\eqref{eq:barba-polar}. On entries with $S_{ij} = +1$ and $S_{ij} = -1$, $Q(S)_{ij}$ equals
+\[
+  q_+ = \frac{N - k + \sqrt{N - 1}}{N\sqrt{N - 1}}, \qquad
+  q_- = \frac{-N - k + \sqrt{N - 1}}{N\sqrt{N - 1}}.
+\]
+Clearly $q_- < 0$ (since $N > \sqrt{N-1}$ and $k > 0$), while $q_+ > 0 \iff N + \sqrt{N-1} > \sqrt{2N-1}$; squaring gives $N^2 + (N - 1) + 2N\sqrt{N-1} > 2N - 1$, which holds since $N^2 - N = N(N-1) > 0$ for all $N \ge 2$. Thus $Q(S)$ preserves every sign of $S$, so~\eqref{eq:polar-exact} gives $L_1(N) = \nu_*(N) = k + (N-1)\sqrt{N-1}$. Substituting $S_5 = J_5 - 2I_5$ gives $G_5 = \frac{2}{5}J_5 - I_5$, and substituting the $\mathrm{PG}(2,3)$ incidence matrix $M_{13}$ (which satisfies $M_{13}^T M_{13} = 3I_{13} + J_{13}$ and $M_{13} J_{13} = 4 J_{13}$) gives $S_{13}^T S_{13} = 13J_{13} - 16 J_{13} + 4(3I_{13} + J_{13}) = 12 I_{13} + J_{13}$ and $S_{13} J_{13} = 5 J_{13}$.
+\end{proof}
+
+\section{Universal $N \equiv 2 \pmod 4$ Ehlich--Wojtas Pinching--Hermite Ceiling and Belevitch Obstruction at $N = 22$}
+
+When $N \equiv 2 \pmod 4$, off-diagonal Gram entries can vanish ($G_{ij} = 0$), so the naïve global Frobenius bound fails. Remarkably, $\F_2$-parity forces the orthogonality graph of $S$ to be bipartite, unlocking a seven-line proof via Bhatia's pinching inequality.
+
+\begin{theorem}[Universal $N \equiv 2 \pmod 4$ Ehlich--Wojtas Pinching--Hermite Ceiling]\label{thm:ew-pinching}
+Let $N \ge 2$ be any integer with $N \equiv 2 \pmod 4$, and write $m \coloneqq N / 2$ (odd).
+\begin{enumerate}
+  \item[(a)] \textbf{Unconditional Schatten-$1$ and orthogonal $\ell^1$ ceiling:} For every $S \in \{\pm 1\}^{N \times N}$ and every $O \in \Ort(N)$,
+  \begin{equation}\label{eq:ew-ceiling}
+    \|O\|_1 \;\le\; \nu_*(N) \;\le\; (N - 2)\sqrt{N - 2} + 2\sqrt{2N - 2},
+  \end{equation}
+  which is strictly smaller than $N^{3/2}$ for every $N \ge 6$ (with exact squared gap $(3N - 4)^2 - 8(N - 1)(N - 2) = N^2 > 0$, and equality $2\sqrt{2}$ at $N = 2$).
+  \item[(b)] \textbf{Equality characterization and Belevitch / Hasse--Witt arithmetic obstruction:} Equality $\|S\|_* = (N-2)\sqrt{N-2} + 2\sqrt{2N-2}$ holds if and only if $S^T S$ is permutation- and sign-equivalent to the block-diagonal Ehlich--Wojtas Gram matrix $G_{\mathrm{EW}} = M_m \oplus M_m$ with $M_m \coloneqq (N-2)I_m + 2J_m$. A necessary condition for the existence of such a matrix $S \in \{\pm 1\}^{N \times N}$ is that \emph{$2N - 2$ is a sum of two integer squares} (equivalently, every prime $p \equiv 3 \pmod 4$ divides $N - 1$ to an even power). Consequently, $N = 22$ ($2N - 2 = 42 = 2\cdot 3\cdot 7$) is the minimal $N \equiv 2 \pmod 4$ dimension where saturation is arithmetically impossible: $L_1(22) \le \nu_*(22) < 20\sqrt{20} + 2\sqrt{42} \approx 102.404200$.
+  \item[(c)] \textbf{Explicit saturating polar matrices at $N = 6, 10, 14$:} Equality $L_1(N) = \nu_*(N) = (N-2)\sqrt{N-2} + 2\sqrt{2N-2}$ is explicitly attained with $100\%$ polar sign preservation by:
+  \begin{itemize}
+    \item $N = 6$: $S_6 = \begin{pmatrix} J_3 - 2I_3 & J_3 \\ J_3 & 2I_3 - J_3 \end{pmatrix}$, whose polar factor $Q_6 \in \Ort(6)$ has entry moduli $\bigl\{\frac{\sqrt{10}}{10}^{[18]},\; \frac{1}{3}+\frac{\sqrt{10}}{30}^{[12]},\; \frac{2}{3}-\frac{\sqrt{10}}{30}^{[6]}\bigr\}$, attaining $L_1(6) = \nu_*(6) = 8 + 2\sqrt{10} \approx 14.324555$ and $\|Q_6\|_4^4 = \frac{401 - 40\sqrt{10}}{225} \approx 1.220040$.
+    \item $N = 10$: $S_{10} = H_2 \otimes (J_5 - 2I_5)$, whose polar factor is $Q_{10} = \frac{1}{\sqrt{2}}H_2 \otimes G_5 \in \Ort(10)$ with moduli $\bigl\{\frac{\sqrt{2}}{5}^{[80]},\; \frac{3\sqrt{2}}{10}^{[20]}\bigr\}$, attaining $L_1(10) = \nu_*(10) = 22\sqrt{2} \approx 31.112698$ and $\|Q_{10}\|_4^4 = \frac{29}{25} = 1.16$.
+    \item $N = 14$: $S_{14} = \begin{pmatrix} J_7 - 2I_7 & K_7 \\ K_7^T & 2I_7 - J_7 \end{pmatrix}$ where $K_7$ is the circulant Paley--Fano core ($b_d = +1$ for $d \in \{0,1,2,4\} \bmod 7$, $-1$ otherwise), whose polar factor $Q_{14} \in \Ort(14)$ preserves all $196$ signs and attains $L_1(14) = \nu_*(14) = 24\sqrt{3} + 2\sqrt{26} \approx 51.767258$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Let $S \in \{\pm 1\}^{N \times N}$ with $N = 2m$ ($m$ odd) and $G \coloneqq S^T S$. Map each column $c_j \in \{\pm 1\}^N$ to its binary vector $\tilde{c}_j \in \F_2^N$ via $+1 \mapsto 0$, $-1 \mapsto 1$. Then $G_{ij} = N - 2\,d_H(\tilde{c}_i, \tilde{c}_j)$, where $d_H$ is Hamming distance. Because $N \equiv 2 \pmod 4$, we have
+\begin{align*}
+  G_{ij} \equiv 2 \pmod 4 &\;\Longleftrightarrow\; d_H(\tilde{c}_i, \tilde{c}_j) \equiv 0 \pmod 2, \\
+  G_{ij} \equiv 0 \pmod 4 &\;\Longleftrightarrow\; d_H(\tilde{c}_i, \tilde{c}_j) \equiv 1 \pmod 2.
+\end{align*}
+Partition the column index set $\{1, \dots, N\} = A \sqcup B$ according to the parity of the Hamming weight of $\tilde{c}_j$ (so $|A| = a$, $|B| = b$, $a + b = N$). Whenever $i, j$ lie in the \emph{same} block ($A$ or $B$), $d_H(\tilde{c}_i, \tilde{c}_j)$ is even, forcing $G_{ij} \equiv 2 \pmod 4$ and hence $|G_{ij}| \ge 2$ for all $i \neq j$ inside $A$ and inside $B$.
+
+If $a = 0$ (or $b = 0$), every off-diagonal entry of $G$ satisfies $|G_{ij}| \ge 2$, so $\Tr(G) = N^2$ and $\Tr(G^2) \ge N^3 + 4N(N-1)$; applying Lemma~\ref{lem:hermite-spectral} with $m = N$, $a_0 = \sqrt{N-2}$, $b_0 = \sqrt{3N-2}$ gives $\|S\|_* \le (N-1)\sqrt{N-2} + \sqrt{3N-2} < (N-2)\sqrt{N-2} + 2\sqrt{2N-2}$ (as $\sqrt{N-2} + \sqrt{3N-2} < 2\sqrt{2N-2}$ by strict concavity of $\sqrt{\cdot}$).
+
+Now assume $a, b \ge 1$. Permuting columns so that $G = \begin{pmatrix} G_{AA} & G_{AB} \\ G_{BA} & G_{BB} \end{pmatrix}$ and setting $\mathcal{C}(G) \coloneqq \diag(G_{AA}, G_{BB})$, the pinching inequality~\cite[Problem II.5.4 \& Theorem IV.2.1]{Bhatia1997} yields majorization $\lambda(\mathcal{C}(G)) \prec \lambda(G)$. Because $t \mapsto \sqrt{t}$ is strictly concave on $[0, \infty)$, Schur-concavity of $\lambda \mapsto \sum_k \sqrt{\lambda_k}$ gives
+\begin{equation}\label{eq:pinching-step}
+  \|S\|_* \;=\; \Tr(G^{1/2}) \;\le\; \Tr\bigl(\mathcal{C}(G)^{1/2}\bigr) \;=\; \Tr(G_{AA}^{1/2}) + \Tr(G_{BB}^{1/2}).
+\end{equation}
+On the $a \times a$ positive semidefinite block $G_{AA}$, we have $\Tr(G_{AA}) = a N$ and $\Tr(G_{AA}^2) \ge a N^2 + 4a(a - 1)$ (when $a = 1$, $\Tr(G_{AA}^{1/2}) = \sqrt{N} = \sqrt{N + 2a - 2}$ trivially). For $a \ge 2$, setting $a_0 = \sqrt{N - 2}$ and $b_0 = \sqrt{N + 2a - 2}$ ($0 < a_0 < b_0$ when $N \ge 6$, while for $N = 2$ we have $a = b = 1$), exact expansion gives
+\[
+  (a - 1)(N - 2) + (N + 2a - 2) = a N, \qquad
+  (a - 1)(N - 2)^2 + (N + 2a - 2)^2 = a N^2 + 4a(a - 1).
+\]
+Hence Lemma~\ref{lem:hermite-spectral} applies to both blocks, giving
+\[
+  \Tr(G_{AA}^{1/2}) \le (a - 1)\sqrt{N - 2} + \sqrt{N + 2a - 2}, \qquad
+  \Tr(G_{BB}^{1/2}) \le (b - 1)\sqrt{N - 2} + \sqrt{N + 2b - 2}.
+\]
+Adding the two inequalities with $a + b = N$ yields
+\begin{equation}\label{eq:ew-ab-sum}
+  \|S\|_* \;\le\; (N - 2)\sqrt{N - 2} + \sqrt{N + 2a - 2} + \sqrt{N + 2b - 2}.
+\end{equation}
+Finally, $(2N - 2)^2 - (N + 2a - 2)(N + 2b - 2) = (a - b)^2 \ge 0$, so
+\[
+  \sqrt{N + 2a - 2} + \sqrt{N + 2b - 2} \;\le\; 2\sqrt{2N - 2},
+\]
+with equality iff $a = b = m = N/2$. This proves~\eqref{eq:ew-ceiling}. For $N \ge 6$, strict sharpening over $N^{3/2}$ reduces to $2\sqrt{2(N-1)(N-2)} < 3N - 4$, whose squared difference is $(3N-4)^2 - 8(N-1)(N-2) = N^2 > 0$.
+
+(b) Tracing equality through~\eqref{eq:pinching-step}--\eqref{eq:ew-ab-sum}: equal-split concavity forces $a = b = m$; Lemma~\ref{lem:hermite-spectral} on each $m \times m$ block forces $\operatorname{spec}(G_{AA}) = \operatorname{spec}(G_{BB}) = \{(2N-2)^{[1]}, (N-2)^{[m-1]}\}$ and $|G_{ij}| = 2$ for all $i \neq j$ inside each block, so $G_{AA}$ and $G_{BB}$ are each sign-equivalent to $M_m = (N-2)I_m + 2J_m$. Furthermore, if $G_{AB} \neq 0$ then $\Tr(G^2) = \Tr(\mathcal{C}(G)^2) + 2\|G_{AB}\|_F^2 > \Tr(\mathcal{C}(G)^2)$, so $\lambda(G)$ strictly majorizes $\lambda(\mathcal{C}(G))$, making~\eqref{eq:pinching-step} strict by strict concavity of $\sqrt{\cdot}$ on $(0, \infty)$. Thus $G_{AB} = 0$ and $G$ is permutation- and sign-equivalent to $M_m \oplus M_m$.
+
+To deduce the arithmetic obstruction, note that $S^T S = M_m \oplus M_m$ exhibits a congruence over $\Q$ between the quadratic forms $M_m \oplus M_m$ and $I_{2m}$. Diagonalizing $M_m$ rationally over $\Q$ as $\langle d_1, \dots, d_m \rangle$, the Hasse--Witt invariant of $M_m \oplus M_m$ at any prime $p$ simplifies via bilinearity of the Hilbert symbol $(u, v)_p$ and $(d_i, d_j)_p^2 = 1$ to
+\[
+  \varepsilon_p(M_m \oplus M_m)
+  = \prod_{i=1}^m (d_i, d_i)_p
+  = \prod_{i=1}^m (d_i, -1)_p
+  = (\det M_m,\; -1)_p.
+\]
+Since $I_{2m}$ has $\varepsilon_p(I_{2m}) = +1$ for all $p$, congruence over $\Q$ forces $(\det M_m, -1)_p = +1$ for every prime $p$. Now $\det M_m = (2N - 2)(N - 2)^{m-1}$, and because $m = N/2$ is odd, $m - 1$ is even, so $(N - 2)^{m-1}$ is a rational square and cancels in the Hilbert symbol:
+\[
+  (2N - 2,\; -1)_p \;=\; +1 \qquad \forall p \text{ prime}.
+\]
+By Hasse--Minkowski (equivalently, the local criterion for the ternary form $x^2 + y^2 - (2N-2)z^2$ to be isotropic over $\Q$, cf.~\cite{Ehlich1964,Wojtas1964,Belevitch1950}), this holds if and only if $2N - 2$ is a sum of two integer squares (every prime $p \equiv 3 \pmod 4$ has even $p$-adic valuation in $2N - 2$, equivalently in $N - 1$). Checking $N \in \{2, 6, 10, 14, 18, 22\}$ gives $2N - 2 \in \{2, 10, 18, 26, 34, 42\}$: the first five equal $1^2+1^2, 3^2+1^2, 3^2+3^2, 5^2+1^2, 5^2+3^2$, whereas $42 = 2 \cdot 3 \cdot 7$ has $v_3(42) = 1$, so $(42, -1)_3 = -1$ and $N = 22$ is strictly obstructed.
+
+(c) For $N = 6$, $(J_3 - 2I_3)^2 = 4I_3 - J_3$ and $J_3^2 = 3J_3$, so $S_6^T S_6 = \diag(4I_3 + 2J_3,\; 4I_3 + 2J_3)$. Computing $Q_6 = S_6 \diag\bigl(\frac{1}{2}(I_3 - \frac{1}{3}J_3) + \frac{1}{\sqrt{10}}\frac{1}{3}J_3\bigr)$ yields the exact entries in $\Q(\sqrt{10})$ listed in the theorem, all $36$ matching the signs of $S_6$. For $N = 10$, $S_{10} = H_2 \otimes (J_5 - 2I_5)$ has $S_{10}^T S_{10} = 2I_2 \otimes (4I_5 + J_5) = \diag(8I_5 + 2J_5, 8I_5 + 2J_5)$, so $Q_{10} = \frac{1}{\sqrt{2}}H_2 \otimes G_5$ preserves all $100$ signs with $\|Q_{10}\|_1 = \frac{4}{\sqrt{2}}\cdot 11 = 22\sqrt{2}$ and $\|Q_{10}\|_4^4 = \frac{4}{4}\cdot\frac{29}{25} = \frac{29}{25}$. For $N = 14$, $A_7 = J_7 - 2I_7$ satisfies $A_7^T A_7 = 4I_7 + 3J_7$ and the circulant Paley--Fano core $K_7$ satisfies $K_7^T K_7 = 8I_7 - J_7$; since circulant matrices commute with their transposes, $A_7^T K_7 = K_7 A_7^T$, giving $S_{14}^T S_{14} = \diag(12 I_7 + 2 J_7, 12 I_7 + 2 J_7)$. Evaluating $Q_{14} = S_{14}(S_{14}^T S_{14})^{-1/2}$ in $\Q(\sqrt{3}, \sqrt{26})$ confirms exact sign preservation on all $196$ entries and $\|Q_{14}\|_1 = 12\sqrt{12} + 2\sqrt{26} = 24\sqrt{3} + 2\sqrt{26}$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_four_residue_l1_hierarchy.png}
+\caption{(a) Four-residue Cauchy--Schwarz $\ell^1$-defect hierarchy $N^{3/2} - \|O\|_1$ across $N = 2,\dots,26$, showing the unconditional Barba--Hermite floor (Theorem~\ref{thm:barba-hermite}), the Ehlich--Wojtas Pinching--Hermite floor (Theorem~\ref{thm:ew-pinching}), exact polar saturators ($N = 5, 6, 10, 13, 14, 25$), the Hadamard-core polar branch ($N \equiv 3 \pmod 4$), and the Belevitch sum-of-two-squares obstruction at $N = 22$ ($42 \neq x^2 + y^2$). (b) Normalized Hadamard-core polar norm $\frac{1}{N}\|O_N^\star\|_1 = \frac{1+(N-1)\sqrt{N+1}}{N}$, matching the odd-dimensional Hermite--Zauner Wigner mana ceiling identically and achieving rational $O_N^\star$ whenever $N + 1 = k^2$ ($N = 3, 15, 35$).}
+\label{fig:four-residue}
+\end{figure}
+
+\section{Universal $N = 4s - 1$ Hadamard-Core Polar Law and Hermite--Zauner Correspondence}
+
+By Theorem~\ref{thm:barba-hermite}(b), the odd-$N$ Barba ceiling is unreachable for every $N = 4s - 1 \equiv 3 \pmod 4$. Yet whenever a real Hadamard matrix $H_{4s}$ exists (conjecturally for all $s \ge 1$, and explicitly for all $s = 2^{k-2}$, Paley primes, etc.~\cite{Horadam2007}), its normalized core $K_N \in \{\pm 1\}^{N \times N}$ ($N = 4s - 1$) produces a universal polar family with two surprising properties: its normalized $\ell^1$-norm reproduces the exact Hermite--Zauner ceiling of odd-dimensional Wigner mana~\cite{Eriksson2026WignerHermite}, and its $\ell^4$-norm beats both conference-style and weighing-matrix benchmarks.
+
+\begin{theorem}[Universal Hadamard-Core Polar Law and $N = 3$ Algebraic Closure]\label{thm:hadamard-core}
+\leavevmode
+\begin{enumerate}
+  \item[(a)] \textbf{Closed-form polar factor and sign preservation:} Let $N = 4s - 1$ ($s \ge 1$) and let $K_N \in \{\pm 1\}^{N \times N}$ be the core of a normalized Hadamard matrix $H_{4s} = \begin{pmatrix} 1 & \mathbf{1}^T \\ \mathbf{1} & K_N \end{pmatrix}$, so $K_N^T K_N = 4s I_N - J_N$ and $K_N J_N = J_N K_N = -J_N$. Then the orthogonal polar factor $O_N^\star \coloneqq K_N (K_N^T K_N)^{-1/2} \in \Ort(N)$ has the closed form
+  \begin{equation}\label{eq:hadamard-core-polar}
+    O_N^\star \;=\; \frac{1}{2\sqrt{s}}\,K_N + \frac{1 - 2\sqrt{s}}{2\sqrt{s}\,N}\,J_N,
+  \end{equation}
+  whose entries take strictly two signed values---$v_+ = \frac{2\sqrt{s} - 1}{4s - 1} > 0$ (on the $2s - 1$ entries $+1$ per row of $K_N$) and $v_- = -\frac{2s + \sqrt{s} - 1}{\sqrt{s}(4s - 1)} < 0$ (on the $2s$ entries $-1$ per row)---strictly preserving all $N^2$ signs of $K_N$ for every $s \ge 1$.
+  \item[(b)] \textbf{Exact Hermite--Zauner $\ell^1$-correspondence and closed-form $\ell^4$-law:} For every $s \ge 1$,
+  \begin{align}
+    \frac{1}{N}\|O_N^\star\|_1 \;=\; \frac{1}{N}\|K_N\|_* &\;=\; \frac{1 + (N - 1)\sqrt{N + 1}}{N}, \label{eq:hz-correspondence} \\
+    \|O_N^\star\|_4^4 &\;=\; \frac{s(2s - 1)(2\sqrt{s} - 1)^4 + 2(2s + \sqrt{s} - 1)^4}{s(4s - 1)^3}. \label{eq:hadamard-core-l4}
+  \end{align}
+  Whenever $s = r^2$ ($N + 1 = 4r^2$ an even square), $O_N^\star \in \Ort(N, \Q)$ is purely rational. Key exact values are:
+  \begin{center}
+  \small
+  \begin{tabular}{@{}ccccc@{}}
+  \toprule
+  $s$ & $N = 4s - 1$ & $\|O_N^\star\|_1 = \|K_N\|_*$ & $\|O_N^\star\|_4^4$ (exact) & $\|O_N^\star\|_4^4$ (decimal) \\
+  \midrule
+  $1$ & $3$ & $5$ & $11/9$ & $1.222222$ \\
+  $2$ & $7$ & $1 + 12\sqrt{2} \approx 17.970563$ & $(76 - 12\sqrt{2})/49$ & $1.204682$ \\
+  $3$ & $11$ & $1 + 20\sqrt{3} \approx 35.641016$ & $(493 - 40\sqrt{3})/363$ & $1.167267$ \\
+  $4$ & $15$ ($2$ qubits) & $57$ & $57/50$ & $1.140000$ \\
+  $5$ & $19$ & $1 + 36\sqrt{5} \approx 81.498447$ & $(2183 - 72\sqrt{5})/1805$ & $1.120223$ \\
+  $9$ & $35$ & $205$ & $475/441$ & $1.077098$ \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \item[(c)] \textbf{Algebraic $N = 3$ Gram-jump closure:} For $N = 3$, $L_1(3) = \nu_*(3) = 5$ holds unconditionally without matrix enumeration, proved directly by the $+16$ off-diagonal Gram jump.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a)--(b) Because $K_N^T K_N = 4s I_N - J_N$ has eigenvalue $4s - (4s - 1) = 1$ on $\R\mathbf{1}$ and $4s$ on $\mathbf{1}^\perp$ (multiplicity $N - 1$), its nuclear norm is $\|K_N\|_* = 1 + (N - 1)\cdot 2\sqrt{s} = 1 + (N - 1)\sqrt{N + 1}$, and
+\[
+  (K_N^T K_N)^{-1/2} = \frac{1}{2\sqrt{s}}\left(I_N - \frac{1}{N}J_N\right) + \frac{1}{N}J_N.
+\]
+Right-multiplying $K_N$ and substituting $K_N J_N = -J_N$ yields~\eqref{eq:hadamard-core-polar}. Evaluating $v_+ = \frac{1}{2\sqrt{s}} + \frac{1-2\sqrt{s}}{2\sqrt{s}(4s-1)} = \frac{4s - 2\sqrt{s}}{2\sqrt{s}(4s-1)} = \frac{2\sqrt{s}-1}{4s-1} > 0$ (since $s \ge 1$) and $v_- = -\frac{1}{2\sqrt{s}} + \frac{1-2\sqrt{s}}{2\sqrt{s}(4s-1)} = -\frac{2s + \sqrt{s} - 1}{\sqrt{s}(4s-1)} < 0$ proves strict sign preservation on all $N^2$ entries. Since each row of $K_N$ sums to $-1$, it has $2s - 1$ entries $+1$ and $2s$ entries $-1$; hence $\|O_N^\star\|_1 = \Tr(K_N^T O_N^\star) = \|K_N\|_*$ gives~\eqref{eq:hz-correspondence}, and summing $N\bigl((2s-1)v_+^4 + 2s v_-^4\bigr)$ yields~\eqref{eq:hadamard-core-l4}. At $s = 4$ ($N = 15$, realized by Sylvester $H_{16}$), $v_+ = \frac{1}{5}$ and $v_- = -\frac{3}{10}$, yielding $\|O_{15}^\star\|_4^4 = 15\bigl(7\cdot 5^{-4} + 8\cdot (3/10)^4\bigr) = \frac{57}{50} = 1.14$ (strictly below the weighing-matrix $W(15,9)$ value $\frac{5}{3}$~\cite{Eriksson2026UnitaryMagic}).
+
+(c) For $N = 3$ and any $S \in \{\pm 1\}^{3 \times 3}$, after flipping column signs so the first row is $(1,1,1)$, every off-diagonal entry $G_{ij} = 1 + S_{2i}S_{2j} + S_{3i}S_{3j}$ lies in $\{-1, 3\}$ (i.e.\ $G_{ij} \equiv -1 \pmod 4$). If all $6$ off-diagonal entries equal $-1$, then $G = 4I_3 - J_3$, giving $\|S\|_* = 1 + 2\cdot 2 = 5$. Otherwise, at least one off-diagonal pair $(i,j)$ (and its transpose $(j,i)$) has $G_{ij} = 3$, increasing $\Tr(G^2)$ by at least $2(3^2 - 1^2) = 16$ from $3\cdot 9 + 6\cdot 1 = 33$ to $\Tr(G^2) \ge 49$. Applying Lemma~\ref{lem:hermite-spectral} with $m = 3$, $a = \sqrt{3 - t}$, $b = \sqrt{3 + 2t}$ where $6t^2 = 49 - 27 = 22$, i.e.\ $t = \sqrt{11/3} \in (1, 2)$, gives
+\[
+  \|S\|_* \;\le\; \sqrt{3 + 2t} + 2\sqrt{3 - t} \;<\; 5,
+\]
+since squaring twice reduces $\sqrt{3+2t} + 2\sqrt{3-t} < 5$ to $4(5/3 + 3t) < 86/3 + 10t \iff 2t < 22 \iff \frac{44}{3} < 484$. Thus $\nu_*(3) = 5$, saturated by $O_3^\star = G_3 = \frac{2}{3}J_3 - I_3$.
+\end{proof}
+
+\begin{remark}[Structural origin of the Hermite--Zauner correspondence]
+In~\cite{Eriksson2026WignerHermite}, the universal pure-state Wigner mana ceiling $\sum_{u \in \Z_d^2} |W_{|\psi\rangle}(u)| \le \frac{1+(d-1)\sqrt{d+1}}{d}$ arises from the exact same Hermite quartic certificate with one large point and $d^2 - 1$ small points, and is saturable at prime $d$ \emph{only} for $d = 3$ because of the linear trace constraint $\sum_u W_u = 1$. On $\Ort(N)$ ($N = 4s - 1$), by contrast, the eigenvalues $\{1, (N+1)^{[N-1]}\}$ of $K_N^T K_N$ face no such linear trace obstruction, so the polar factor $O_N^\star$ achieves $\frac{1+(N-1)\sqrt{N+1}}{N}$ in \emph{every} Hadamard-core dimension $N = 3, 7, 11, 15, \dots$ (including primes $p = 7, 11, 19, \dots$).
+\end{remark}
+
+\section{The $N = 6$ $\ell^1$-vs.-$\ell^4$ Bifurcation and Exact Riemannian Hessian Rigidity}
+
+For small dimensions $N \in \{2, 3, 4, 5\}$, the same canonical matrix simultaneously maximizes $\|O\|_1$ and minimizes $\|O\|_4^4$: $H_2/\sqrt{2}$ ($N=2$), $G_3$ ($N=3$), $H_4/2$ ($N=4$), and $G_5$ ($N=5$). Remarkably, this coincidence breaks permanently at $N = 6$ (and across all $N \equiv 2 \pmod 4$ admitting both Ehlich--Wojtas and conference matrices).
+
+\begin{table}[ht]
+\centering
+\caption{Exact four-residue comparison of $\ell^1$ and $\ell^4$ benchmarks on $\Ort(N)$ ($N = 2,\dots,15$ and $N = 22$). Bold $\ell^1$ entries are \emph{unconditionally proved global maxima} $L_1(N) = \nu_*(N)$ (Theorems~\ref{thm:barba-hermite}, \ref{thm:ew-pinching}, \ref{thm:hadamard-core}); $\ell^4$-local minima with certified strictly positive-definite Riemannian Hessians on $\so(N)$ are marked $\dagger$.}
+\label{tab:master-oN}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$N$ & $N \bmod 4$ & Proved $L_1(N)$ Ceiling & Best Explicit $\|O\|_1$ & Best Explicit $\|O\|_4^4$ & $\ell^1 = \ell^4$? \\
+\midrule
+$2$ & $2$ & $\mathbf{2\sqrt{2}} \approx 2.828427$ & $\mathbf{2\sqrt{2}}$ ($H_2/\sqrt{2}$) & $\mathbf{1}$ ($H_2/\sqrt{2}$) & Yes \\
+$3$ & $3$ & $\mathbf{5}$ (Thm.~\ref{thm:hadamard-core}(c)) & $\mathbf{5}$ ($G_3$) & $\mathbf{11/9} \approx 1.222222$ ($G_3$) & Yes \\
+$4$ & $0$ & $\mathbf{8}$ ($H_4/2$) & $\mathbf{8}$ ($H_4/2$) & $\mathbf{1}$ ($H_4/2$) & Yes \\
+$5$ & $1$ & $\mathbf{11}$ (Thm.~\ref{thm:barba-hermite}) & $\mathbf{11}$ ($G_5$) & $29/25 = 1.160000^\dagger$ ($G_5$) & Yes \\
+$6$ & $2$ & $\mathbf{8+2\sqrt{10}} \approx 14.324555$ & $\mathbf{8+2\sqrt{10}}$ ($Q_6$) & $6/5 = 1.200000^\dagger$ ($C_6/\sqrt{5}$) & \textbf{No (strict)} \\
+$7$ & $3$ & $< \sqrt{13}+6\sqrt{6} \approx 18.302490$ & $1+12\sqrt{2} \approx 17.970563$ ($O_7^\star$) & $\frac{76-12\sqrt{2}}{49} \approx 1.204682^\dagger$ ($O_7^\star$) & Likely yes \\
+$8$ & $0$ & $\mathbf{16\sqrt{2}} \approx 22.627417$ & $\mathbf{16\sqrt{2}}$ ($H_8/\sqrt{8}$) & $\mathbf{1}$ ($H_8/\sqrt{8}$) & Yes \\
+$10$ & $2$ & $\mathbf{22\sqrt{2}} \approx 31.112698$ & $\mathbf{22\sqrt{2}}$ ($Q_{10}$) & $10/9 \approx 1.111111$ ($C_{10}/3$) & \textbf{No (strict)} \\
+$11$ & $3$ & $< \sqrt{21}+10\sqrt{10} \approx 36.205352$ & $1+20\sqrt{3} \approx 35.641016$ ($O_{11}^\star$) & $\frac{493-40\sqrt{3}}{363} \approx 1.167267$ ($O_{11}^\star$) & Open \\
+$13$ & $1$ & $\mathbf{5+24\sqrt{3}} \approx 46.569219$ & $\mathbf{5+24\sqrt{3}}$ ($Q_{13}$, $\mathrm{PG}(2,3)$) & $1.055834$ ($Q_{13}$) & Open \\
+$14$ & $2$ & $\mathbf{24\sqrt{3}+2\sqrt{26}} \approx 51.767258$ & $\mathbf{24\sqrt{3}+2\sqrt{26}}$ ($Q_{14}$) & $14/13 \approx 1.076923$ ($C_{14}/\sqrt{13}$) & \textbf{No (strict)} \\
+$15$ & $3$ & $< \sqrt{29}+14\sqrt{14} \approx 57.768368$ & $57$ ($O_{15}^\star \in \Ort(15,\Q)$) & $57/50 = 1.140000$ ($O_{15}^\star$) & Open \\
+$22$ & $2$ & $< 20\sqrt{20}+2\sqrt{42} \approx 102.404200$ & Belevitch obstructed ($42 \neq x^2+y^2$) & No $C_{22}$ exists & Open \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{theorem}[Strict $\ell^1$-vs.-$\ell^4$ Bifurcation on $\Ort(N)$ and Exact Riemannian Hessian Rigidity]\label{thm:bifurcation-hessian}
+\leavevmode
+\begin{enumerate}
+  \item[(a)] \textbf{Strict bifurcation for $N \in \{6, 10, 14\}$:} In each dimension $N \in \{6, 10, 14\}$, the global $\ell^1$-maximizing Ehlich--Wojtas polar matrix $Q_N$ and the symmetric conference matrix $C_N / \sqrt{N-1} \in \Ort(N)$ strictly separate the two variational objectives:
+  \begin{align*}
+    N = 6:&\quad \|Q_6\|_1 = 8 + 2\sqrt{10} > 6\sqrt{5} = \|C_6/\sqrt{5}\|_1, \\
+          &\quad \|Q_6\|_4^4 = \tfrac{401 - 40\sqrt{10}}{225} > \tfrac{6}{5} = \|C_6/\sqrt{5}\|_4^4, \\[3pt]
+    N = 10:&\quad \|Q_{10}\|_1 = 22\sqrt{2} > 30 = \|C_{10}/3\|_1, \\
+           &\quad \|Q_{10}\|_4^4 = \tfrac{29}{25} > \tfrac{10}{9} = \|C_{10}/3\|_4^4, \\[3pt]
+    N = 14:&\quad \|Q_{14}\|_1 = 24\sqrt{3} + 2\sqrt{26} > 14\sqrt{13} = \|C_{14}/\sqrt{13}\|_1, \\
+           &\quad \|Q_{14}\|_4^4 \approx 1.099200 > \tfrac{14}{13} \approx 1.076923.
+  \end{align*}
+  In particular, no global $\ell^1$-maximizer in $\Ort(6)$ can achieve $\|O\|_4^4 = \frac{6}{5}$ (and conversely no conference matrix in $\Ort(6)$, $\Ort(10)$, or $\Ort(14)$ maximizes $\|O\|_1$).
+  \item[(b)] \textbf{Exact positive-definite Riemannian Hessians of $f(O) = \|O\|_4^4$ on $\so(N)$:} Equipping the tangent space $T_O \Ort(N) = \so(N)\cdot O$ with the Frobenius inner product $\langle A, B \rangle = \frac{1}{2}\Tr(A^T B)$ (orthonormal basis $E_{pq} = \frac{1}{\sqrt{2}}(e_{pq} - e_{qp})$, $1 \le p < q \le N$), the Riemannian gradient vanishes iff $O^{\circ 3} O^T \in \Sym(N)$, and the Hessian quadratic form is
+  \begin{equation}\label{eq:riem-hess}
+    \mathrm{Hess}\,f(O)[A, A] \;=\; 12\sum_{i,j=1}^N O_{ij}^2 (AO)_{ij}^2 + 4\sum_{i,j=1}^N O_{ij}^3 (A^2 O)_{ij}.
+  \end{equation}
+  All three canonical non-Hadamard extremizers $G_5 \in \Ort(5)$, $C_6/\sqrt{5} \in \Ort(6)$, and $O_7^\star \in \Ort(7)$ are critical points with \emph{strictly positive-definite} Riemannian Hessians (hence isolated strict local $\ell^4$-minima up to signed permutations):
+  \begin{itemize}
+    \item $G_5 \in \Ort(5)$ ($\|G_5\|_4^4 = \frac{29}{25}$, $\dim\so(5) = 10$): exact rational spectrum $\bigl\{\frac{4}{5}^{[6]},\; \frac{56}{25}^{[4]}\bigr\} > 0$ ($\Tr = \frac{344}{25}$), satisfying $(H_5 - \frac{4}{5}I)(H_5 - \frac{56}{25}I) = 0$.
+    \item $C_6/\sqrt{5} \in \Ort(6)$ ($\|C_6/\sqrt{5}\|_4^4 = \frac{6}{5}$, $\dim\so(6) = 15$): rational spectrum $\bigl\{\frac{4}{25}^{[5]},\allowbreak\; \frac{8}{5}^{[10]}\bigr\} > 0$ (trace $\frac{84}{5}$), with $(H_6 - \frac{4}{25}I)\allowbreak(H_6 - \frac{8}{5}I) = 0$.
+    \item $O_7^\star \in \Ort(7)$ ($\|O_7^\star\|_4^4 = \frac{76-12\sqrt{2}}{49}$, $\dim\so(7) = 21$): strictly positive definite over $\Q(\sqrt{2})$ with $21/21$ positive exact $\mathrm{LDL}^T$ pivots and three distinct eigenvalues $\{0.494147^{[6]},\allowbreak\; 0.608194^{[8]},\allowbreak\; 1.783612^{[7]}\}$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) For any conference matrix $C_N \in \{0, \pm 1\}^{N \times N}$ ($C_N^T C_N = (N-1)I_N$, $N$ zeros and $N(N-1)$ entries $\pm 1$), $Q_{\mathrm{conf}} = C_N / \sqrt{N-1} \in \Ort(N)$ satisfies $\|Q_{\mathrm{conf}}\|_1 = N\sqrt{N-1}$ and $\|Q_{\mathrm{conf}}\|_4^4 = \frac{N}{N-1}$. Comparing against Theorem~\ref{thm:ew-pinching}(c) via exact integer squares:
+\begin{itemize}
+  \item At $N = 6$: $(8 + 2\sqrt{10})^2 - (6\sqrt{5})^2 = 32\sqrt{10} - 76 > 0$ since $32^2\cdot 10 - 76^2 = 4464 > 0$; and $\frac{401 - 40\sqrt{10}}{225} - \frac{6}{5} = \frac{131 - 40\sqrt{10}}{225} > 0$ since $131^2 - 40^2\cdot 10 = 1161 > 0$.
+  \item At $N = 10$: $(22\sqrt{2})^2 - 30^2 = 968 - 900 = 68 > 0$, and $\frac{29}{25} - \frac{10}{9} = \frac{11}{225} > 0$.
+  \item At $N = 14$: $(24\sqrt{3} + 2\sqrt{26})^2 - (14\sqrt{13})^2 = 96\sqrt{78} - 716 > 0$ since $96^2\cdot 78 - 716^2 = 206{,}192 > 0$, while direct evaluation of $Q_{14}$ gives $\|Q_{14}\|_4^4 \approx 1.099200 > \frac{14}{13}$.
+\end{itemize}
+
+(b) Along the geodesic $O(t) = e^{t A} O = \bigl(I + t A + \frac{t^2}{2} A^2 + O(t^3)\bigr) O$ ($A \in \so(N)$), expanding $f(O(t)) = \sum_{i,j} (O_{ij} + t(AO)_{ij} + \frac{t^2}{2}(A^2 O)_{ij})^4$ gives
+\[
+  f'(0) = 4\Tr\bigl((O^{\circ 3} O^T)^T A\bigr), \qquad
+  f''(0) = 12\sum_{i,j} O_{ij}^2 (AO)_{ij}^2 + 4\sum_{i,j} O_{ij}^3 (A^2 O)_{ij},
+\]
+yielding the criticality condition $O^{\circ 3} O^T \in \Sym(N)$ and~\eqref{eq:riem-hess}. Direct exact rational evaluation of the $10 \times 10$ matrix $H_5$ for $G_5$ and the $15 \times 15$ matrix $H_6$ for $C_6/\sqrt{5}$ verifies $(H_5 - \frac{4}{5}I)(H_5 - \frac{56}{25}I) = 0$ with $\Tr(H_5) = \frac{344}{25}$ (uniquely determining multiplicities $6$ and $4$) and $(H_6 - \frac{4}{25}I)(H_6 - \frac{8}{5}I) = 0$ with $\Tr(H_6) = \frac{84}{5}$ (uniquely determining multiplicities $5$ and $10$, confirming~\cite{Eriksson2026SO6Clifford}). For $O_7^\star \in \Ort(7, \Q(\sqrt{2}))$, exact $\mathrm{LDL}^T$ factorization of the $21 \times 21$ Hessian matrix over $\Q(\sqrt{2})$ yields $21/21$ strictly positive pivots.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_o6_bifurcation_and_l4_landscape.png}
+\caption{(a) Exact $(\|O\|_4^4, \|O\|_1)$ phase diagram on $\Ort(6)$ showing $1{,}500$ Haar-random orthogonal matrices, the H\"older envelope, the unconditional Ehlich--Wojtas ceiling $8 + 2\sqrt{10}$, and the strict bifurcation between the global $\ell^1$-maximizer $Q_6$ $(1.2200, 14.3246)$ and the conference $\ell^4$-minimizer $C_6/\sqrt{5}$ $(1.2000, 13.4164)$. (b) Landscape of exact $\ell^4$ extremizer families across $N = 2,\dots,16$, highlighting the strict separation between $C_N/\sqrt{N-1}$ and $Q_N$ at $N = 6, 10, 14$ and the Hadamard-core branch $O_N^\star$ at $N = 3, 7, 11, 15$.}
+\label{fig:o6-bifurcation}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_pinching_concavity_and_hessian_rigidity.png}
+\caption{(a) Strict bipartition concavity $\mathrm{UB}(a) - \mathrm{UB}(N/2)$ in the Pinching--Hermite proof of Theorem~\ref{thm:ew-pinching} for $N = 6, 10, 14$, peaking uniquely at $a = b = N/2$ with squared gap $(a - b)^2$. (b) Exact positive-definite Riemannian Hessian spectra of $f(O) = \|O\|_4^4$ on $\so(N)$ at $G_5 \in \Ort(5)$ ($\{\frac{4}{5}^{[6]}, \frac{56}{25}^{[4]}\}$), $C_6/\sqrt{5} \in \Ort(6)$ ($\{\frac{4}{25}^{[5]}, \frac{8}{5}^{[10]}\}$), and $O_7^\star \in \Ort(7)$ ($21/21$ strictly positive modes).}
+\label{fig:pinching-hessian}
+\end{figure}
+
+\section{Formal Lean~4.36.0 and Zero-Float Exact Verification}
+
+All algebraic, combinatorial, number-theoretic, and spectral claims in this manuscript are backed by an open-source MIT five-layer verification suite archived at \url{https://github.com/lluiseriksson/barba-ehlich-wojtas-orthogonal-l1-l4-duality}:
+\begin{enumerate}
+  \item \textbf{Layer 1 --- AST-audited zero-float exact-$\Q$ and quadratic/biquadratic verifier} (\texttt{verify\_\allowbreak orthogonal\_\allowbreak l1\_\allowbreak l4\_\allowbreak duality.py}): $16/16$ passing checks (\texttt{C01}--\texttt{C16}) with $0$ \texttt{float}, $0$ \texttt{complex}, and $0$ \texttt{ast.Div} AST nodes, explicitly verifying: the Hermite quartic certificate (\texttt{C02}); Barba mod-$8$ obstruction and $N^2$ gap (\texttt{C03}); exact $N = 3$ jump closure and $N = 5$ Grover $G_5$ (\texttt{C04}); exact $N = 13$ $\mathrm{PG}(2,3)$ polar factor $Q_{13}$ in $\Q(\sqrt{3})$ (\texttt{C05}); universal Barba sign preservation (\texttt{C06}); Ehlich--Wojtas block identities and concavity gap (\texttt{C07}); exact polar factors $Q_6 \in \Ort(6, \Q(\sqrt{10}))$, $Q_{10} \in \Ort(10, \Q(\sqrt{2}))$, and $Q_{14} \in \Ort(14, \Q(\sqrt{3}, \sqrt{26}))$ (\texttt{C08}--\texttt{C10}); the Belevitch obstruction at $N = 22$ (\texttt{C11}); the universal Hadamard-core law and explicit matrices $O_7^\star$ and rational $O_{15}^\star$ (\texttt{C12}--\texttt{C13}); the $N = 6$ bifurcation (\texttt{C14}); exact minimal polynomials of the rational Hessians $H_5$ and $H_6$ (\texttt{C15}); and exact $21/21$ positive $\mathrm{LDL}^T$ pivots of $H_7$ in $\Q(\sqrt{2})$ (\texttt{C16}).
+  \item \textbf{Layer 2 --- Standalone zero-import Lean~4.36.0} (\texttt{lean/\allowbreak Barba\allowbreak Ehlich\allowbreak Wojtas\allowbreak Ortho\allowbreak gonal.lean}): $32$ constructive theorems compiled under \texttt{-Dwarning\allowbreak As\allowbreak Error=true} and audited via \texttt{\#print axioms}, confirming $0$ \texttt{sorryAx} and $0$ \texttt{Classical.\allowbreak choice}. Covered results span the Hermite four-factor identity and two-point collapse (\texttt{t01}--\texttt{t05}), Barba sharpening, mod-$8$ obstruction, polar sign preservation, and $N = 3, 5$ exact closures (\texttt{t06}--\texttt{t11}), Ehlich--Wojtas block moments, equal-split concavity, $N^2$ sharpening, the $x^2 + y^2 \neq 42$ proof for $N = 22$, and $N = 6, 10$ bifurcation gaps (\texttt{t12}--\texttt{t18}), Hadamard-core polar orthogonality, Hermite--Zauner $\ell^1$ identity, sign preservation, and exact $\ell^4$ identities at $N = 3, 7, 11, 15, 35$ (\texttt{t19}--\texttt{t26}), and Hessian/comparison identities (\texttt{t27}--\texttt{t32}).
+  \item \textbf{Layer 3 --- Adversarial \texttt{pytest} suite} (\texttt{tests/test\_adversarial.py}): $29$ independent tests including exhaustive checks over all $2^{(N-1)^2}$ normalized sign matrices for $N \in \{3, 4, 5\}$ ($65{,}536$ matrices at $N = 5$), random Haar orthogonal and sign ensembles up to $N = 26$, exact Sylvester Hadamard-core tests, numerical Hessian verification on $\so(5), \so(6), \so(7)$, and 6-decimal Table~\ref{tab:master-oN} precision checks.
+  \item \textbf{Layer 4 --- Reproducible 300-DPI figure pipeline} (\texttt{scripts/generate\_figures.py}): Deterministic generation of Figures~\ref{fig:four-residue}--\ref{fig:pinching-hessian}.
+  \item \textbf{Layer 5 --- Typesetting and integrity build} (\texttt{paper/main.tex}, \texttt{MANIFEST.json}): Four-pass \texttt{pdflatex}+\texttt{bibtex} verified with zero warnings and zero overfull boxes.
+\end{enumerate}
+
+\section{Open Problems for the Research Community}
+
+\begin{openproblem}[Exact global $\ell^4$-minimizers on $\Ort(5)$, $\Ort(6)$, and $\Ort(7)$]\label{op:global-l4}
+Riemannian Cayley optimization ($80$--$120$ restarts) and Theorem~\ref{thm:bifurcation-hessian}(b) establish $G_5$ ($\frac{29}{25}$), $C_6/\sqrt{5}$ ($\frac{6}{5}$), and $O_7^\star$ ($\frac{76-12\sqrt{2}}{49}$) as strictly rigid local $\ell^4$-minima and overwhelming global candidates. Prove unconditionally that $L_4(5) = \frac{29}{25}$, $L_4(6) = \frac{6}{5}$ (resolving Open Problem~6.1 of~\cite{Eriksson2026SO6Clifford}), and $L_4(7) = \frac{76-12\sqrt{2}}{49}$.
+\end{openproblem}
+
+\begin{openproblem}[Exact $\nu_*(N)$ and $L_1(N)$ for $N \equiv 3 \pmod 4$ ($N \ge 7$)]\label{op:n3mod4-l1}
+While Theorem~\ref{thm:hadamard-core}(c) proves $L_1(3) = \nu_*(3) = 5$ via the $+16$ Gram jump and greedy ascent over $\{\pm 1\}^{7 \times 7}$ ($250$ restarts) peaks unanimously at $\|K_7\|_* = 1 + 12\sqrt{2}$, the single-entry $+16$ Frobenius jump leaves a small gap to Barba's ceiling at $N \ge 7$ ($18.229$ vs.\ $17.971$ at $N = 7$). Can Ehlich's $N \equiv 3 \pmod 4$ block-Gram decomposition~\cite{Ehlich1964} combined with Pinching--Hermite prove $L_1(N) = \nu_*(N) = 1 + (N - 1)\sqrt{N + 1}$ for $N = 7$ (and characterize the threshold dimension where larger-block Gram matrices overtake $K_N$)?
+\end{openproblem}
+
+\begin{openproblem}[Belevitch-obstructed ceiling at $N = 22$ and $\mathrm{Ad}(\mathrm{SU}(4))$ realizability of $O_{15}^\star$]\label{op:n22-and-n15}
+Determine the exact sign nuclear ceiling $\nu_*(22)$ and orthogonal ceiling $L_1(22)$ below the arithmetically unreachable Ehlich--Wojtas value $20\sqrt{20} + 2\sqrt{42}$. Independently, for two-qubit gates ($N = 15$), decide whether any orthogonal matrix in the Clifford-orbit or entry-modulus class of the rational Hadamard-core polar matrix $O_{15}^\star \in \Ort(15, \Q)$ ($\|O_{15}^\star\|_4^4 = \frac{57}{50}$) lies in the adjoint image $\mathrm{Ad}(\mathrm{SU}(4)) \subset \SO(15)$, or prove a Lie-algebraic obstruction separating $\min_{U \in \mathrm{SU}(4)} \|R_U\|_4^4$ from $\frac{57}{50}$.
+\end{openproblem}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,32 @@
+'BarbaEhlichWojtas.t01_hermite_spectral_identity' depends on axioms: [propext, Quot.sound]
+'BarbaEhlichWojtas.t02_hermite_spectral_nonneg' depends on axioms: [propext, Quot.sound]
+'BarbaEhlichWojtas.t03_hermite_two_point_collapse' depends on axioms: [propext, Quot.sound]
+'BarbaEhlichWojtas.t04_barba_spectrum_moments' depends on axioms: [propext, Quot.sound]
+'BarbaEhlichWojtas.t05_hadamard_core_spectrum_moments' depends on axioms: [propext, Quot.sound]
+'BarbaEhlichWojtas.t06_barba_strict_sharpening_gap' depends on axioms: [propext, Quot.sound]
+'BarbaEhlichWojtas.t07_barba_diophantine_mod8_obstruction' depends on axioms: [propext, Quot.sound]
+'BarbaEhlichWojtas.t08_barba_odd_square_forces_1_mod_4' depends on axioms: [propext, Quot.sound]
+'BarbaEhlichWojtas.t09_barba_polar_sign_preservation' depends on axioms: [propext, Quot.sound]
+'BarbaEhlichWojtas.t10_n3_gram_jump_closure_exact' does not depend on any axioms
+'BarbaEhlichWojtas.t11_n5_barba_grover_exact' does not depend on any axioms
+'BarbaEhlichWojtas.t12_ew_block_spectrum_moments' depends on axioms: [propext, Quot.sound]
+'BarbaEhlichWojtas.t13_ew_concavity_equal_split' depends on axioms: [propext, Quot.sound]
+'BarbaEhlichWojtas.t14_ew_strict_sharpening_gap' depends on axioms: [propext, Quot.sound]
+'BarbaEhlichWojtas.t15_belevitch_n22_not_sum_two_squares' depends on axioms: [propext, Quot.sound]
+'BarbaEhlichWojtas.t16_ew_n6_l1_vs_l4_bifurcation_gaps' does not depend on any axioms
+'BarbaEhlichWojtas.t17_ew_n10_bifurcation_exact' does not depend on any axioms
+'BarbaEhlichWojtas.t18_ew_n6_exact_norms_rationalized' does not depend on any axioms
+'BarbaEhlichWojtas.t19_hadamard_core_unit_row_norm' depends on axioms: [propext, Quot.sound]
+'BarbaEhlichWojtas.t20_hadamard_core_hermite_zauner_l1_identity' depends on axioms: [propext, Quot.sound]
+'BarbaEhlichWojtas.t21_hadamard_core_sign_preservation' depends on axioms: [propext, Quot.sound]
+'BarbaEhlichWojtas.t22_hadamard_core_orthogonality_quad' depends on axioms: [propext, Quot.sound]
+'BarbaEhlichWojtas.t23_hadamard_core_n3_n15_n35_rationals' does not depend on any axioms
+'BarbaEhlichWojtas.t24_hadamard_core_n7_irrational_exact' does not depend on any axioms
+'BarbaEhlichWojtas.t25_hadamard_core_n11_irrational_exact' does not depend on any axioms
+'BarbaEhlichWojtas.t26_n15_beats_weighing_w15_9' does not depend on any axioms
+'BarbaEhlichWojtas.t27_o5_grover_hessian_spectrum_exact' does not depend on any axioms
+'BarbaEhlichWojtas.t28_o6_conference_hessian_spectrum_exact' does not depend on any axioms
+'BarbaEhlichWojtas.t29_barba_beats_hadamard_core_l1_n5_n7' does not depend on any axioms
+'BarbaEhlichWojtas.t30_ew_n14_strict_bifurcation_check' does not depend on any axioms
+'BarbaEhlichWojtas.t31_barba_n13_exact_bounds' does not depend on any axioms
+'BarbaEhlichWojtas.t32_conference_vs_grover_l4_ordering' does not depend on any axioms

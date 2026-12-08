@@ -1,0 +1,114 @@
+{
+  "all_passed": true,
+  "cert_sha256": "f130d52c17b490fd9492f595a54bc9fce47af03a27743ccd878c06bd8d61aa6b",
+  "checks": [
+    {
+      "id": "C01",
+      "name": "AST purity (zero floats, zero complex, zero ast.Div)",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "C02",
+      "name": "Exact Hermite quartic spectral certificate P(u)-u=(u-a)^2(b-u)(u+2a+b)/(2a(a+b)^2) & 2-point collapse",
+      "passed": true
+    },
+    {
+      "id": "C03",
+      "name": "Barba Diophantine mod-8 obstruction (N=3 mod 4) & exact squared gap (3N-2)^2 - 4(N-1)(2N-1) = N^2",
+      "passed": true
+    },
+    {
+      "id": "C04",
+      "name": "Exact N=3 Gram-jump closure (max||O||_1=5) & N=5 Barba Grover G_5 (||G_5||_1=11, ||G_5||_4^4=29/25)",
+      "passed": true,
+      "tr2_set_n3": [
+        33,
+        49,
+        81
+      ]
+    },
+    {
+      "id": "C05",
+      "l1_exact": "(5 + (24)*sqrt(3))",
+      "l4_exact": "(317/169 + (-80/169)*sqrt(3))",
+      "name": "Exact N=13 Barba PG(2,3) polar factor Q_13 in Q(sqrt(3)): 169/169 signs preserved & ||Q_13||_1 = 5+24*sqrt(3)",
+      "passed": true
+    },
+    {
+      "id": "C06",
+      "name": "Universal Barba sign preservation N + sqrt(N-1) > sqrt(2N-1) for all N=(k^2+1)/2 (k>=3 odd)",
+      "passed": true
+    },
+    {
+      "id": "C07",
+      "name": "Ehlich-Wojtas Pinching-Hermite block identities, concavity gap (a-b)^2, and exact squared gap (3N-4)^2 - 8(N-1)(N-2) = N^2",
+      "passed": true
+    },
+    {
+      "id": "C08",
+      "l1_exact": "(8 + (2)*sqrt(10))",
+      "l4_exact": "(401/225 + (-8/45)*sqrt(10))",
+      "name": "Exact N=6 Ehlich-Wojtas Q_6 in Q(sqrt(10)): 36/36 signs, ||Q_6||_1=8+2sqrt(10), ||Q_6||_4^4=(401-40sqrt(10))/225 > 6/5",
+      "passed": true
+    },
+    {
+      "id": "C09",
+      "name": "Exact N=10 Ehlich-Wojtas Q_10=(H_2/sqrt(2))xG_5 in Q(sqrt(2)): ||Q_10||_1=22sqrt(2)>30 & ||Q_10||_4^4=29/25>10/9",
+      "passed": true
+    },
+    {
+      "id": "C10",
+      "name": "Exact N=14 Ehlich-Wojtas Q_14 in Q(sqrt(3),sqrt(26)): 196/196 signs & ||Q_14||_1 = 24sqrt(3)+2sqrt(26)",
+      "passed": true
+    },
+    {
+      "admissible_le_30": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        26,
+        30
+      ],
+      "id": "C11",
+      "name": "Belevitch / Ehlich-Wojtas sum-of-two-squares obstruction: N=22 (2N-2=42) is minimal obstructed N=2(mod 4)",
+      "obstructed_le_66": [
+        22,
+        34,
+        58
+      ],
+      "passed": true
+    },
+    {
+      "id": "C12",
+      "name": "Universal N=4s-1 Hadamard-core polar law: sign preservation, Hermite-Zauner L1=(1+(N-1)sqrt(N+1))/N & exact L4",
+      "passed": true
+    },
+    {
+      "id": "C13",
+      "name": "Explicit O_7^* in Q(sqrt(2)) (1+12sqrt(2), (76-12sqrt(2))/49) & rational O_15^* (57, 57/50)",
+      "passed": true
+    },
+    {
+      "id": "C14",
+      "name": "Exact N=6 L1-vs-L4 bifurcation: 8+2sqrt(10) > 6sqrt(5) (gap 4464) & (401-40sqrt(10))/225 > 6/5 (gap 1161)",
+      "passed": true
+    },
+    {
+      "id": "C15",
+      "name": "Exact rational Riemannian Hessians: G_5 on so(5) {4/5^[6], 56/25^[4]} > 0 & C_6/sqrt(5) on so(6) {4/25^[5], 8/5^[10]} > 0",
+      "passed": true
+    },
+    {
+      "id": "C16",
+      "name": "Exact 21x21 O_7^* Riemannian Hessian in Q(sqrt(2)): zero gradient & 21/21 strictly positive LDL^T pivots",
+      "passed": true,
+      "trace_H7": "(690/49 + (216/49)*sqrt(2))"
+    }
+  ],
+  "passed_count": 16,
+  "suite": "barba-ehlich-wojtas-orthogonal-l1-l4-duality",
+  "total_count": 16
+}
