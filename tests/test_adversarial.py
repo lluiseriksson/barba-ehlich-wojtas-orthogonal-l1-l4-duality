@@ -242,12 +242,36 @@ def test_n6_ew_sign_permutation_uniqueness_exhaustive():
     assert np.array_equal(B.T @ B, 4 * np.eye(3, dtype=int) + 2 * np.ones((3, 3), dtype=int))
 
 
-def test_lean_file_zero_sorry_and_32_axiom_audits():
+def test_lean_file_zero_sorry_and_33_axiom_audits():
     lean_text = (ROOT / "lean" / "BarbaEhlichWojtasOrthogonal.lean").read_text(encoding="utf-8")
     code_only = re.sub(r"/-.*?-/", "", lean_text, flags=re.S)
     code_only = re.sub(r"--[^\n]*", "", code_only)
     assert not re.search(r"\bsorry\b", code_only)
-    assert lean_text.count("#print axioms t") == 32
+    assert lean_text.count("#print axioms t") == 33
+
+
+def test_universal_ew_secant_bifurcation_and_exact_q14_h7():
+    # Universal rationalized gap: (23m^2 - 28m + 8)^2 - 64(2m-1)^3(m-1) == m^3(17m - 8) > 0
+    for m in range(3, 40, 2):
+        lhs = (23 * m * m - 28 * m + 8) ** 2 - 64 * ((2 * m - 1) ** 3) * (m - 1)
+        rhs = (m ** 3) * (17 * m - 8)
+        assert lhs == rhs and rhs > 0
+        # Also verify conference L1 < EW L1 for all N = 2m >= 6
+        N = 2 * m
+        assert (N - 2) * math.sqrt(N - 2) + 2 * math.sqrt(2 * N - 2) > N * math.sqrt(N - 1) + 1e-6
+    # Exact ||Q_14||_4^4 = (17369 - 936 sqrt(78)) / 8281
+    l4_14 = (17369.0 - 936.0 * math.sqrt(78.0)) / 8281.0
+    assert abs(l4_14 - 1.09919959) < 1e-7
+    assert 8451 * 8451 - 936 * 936 * 78 == 3083913 > 0
+    # Exact H_7 eigenvalues in Q(sqrt(2))
+    s2 = math.sqrt(2.0)
+    ev1 = (3.0 + 15.0 * s2) / 49.0
+    ev2 = (17.0 - 6.0 * s2) / 14.0
+    ev3 = (4.0 + 6.0 * s2) / 7.0
+    assert abs(ev1 - 0.49414701) < 1e-7
+    assert abs(ev2 - 0.60819419) < 1e-7
+    assert abs(ev3 - 1.78361162) < 1e-7
+    assert abs((6 * ev1 + 8 * ev2 + 7 * ev3) - (690.0 + 216.0 * s2) / 49.0) < 1e-12
 
 
 def test_manifest_json_valid_if_present():

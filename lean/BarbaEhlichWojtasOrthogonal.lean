@@ -696,8 +696,21 @@ theorem t32_conference_vs_grover_l4_ordering :
     (6 : Int) * 9 < 11 * 5 := by
   decide
 
+theorem t33_ew_universal_l4_secant_bifurcation (m : Int) :
+    (23 * m * m - 28 * m + 8) * (23 * m * m - 28 * m + 8)
+      - 64 * (2 * m - 1) * (2 * m - 1) * (2 * m - 1) * (m - 1)
+    = m * m * m * (17 * m - 8) := by
+  apply poly_close m 0 0 0
+    (.sub (.mul (.add (.sub (.mul (.mul (.const 23) (.var 0)) (.var 0)) (.mul (.const 28) (.var 0))) (.const 8))
+                (.add (.sub (.mul (.mul (.const 23) (.var 0)) (.var 0)) (.mul (.const 28) (.var 0))) (.const 8)))
+          (.mul (.mul (.mul (.mul (.const 64) (.sub (.mul (.const 2) (.var 0)) (.const 1)))
+                            (.sub (.mul (.const 2) (.var 0)) (.const 1)))
+                      (.sub (.mul (.const 2) (.var 0)) (.const 1)))
+                (.sub (.var 0) (.const 1))))
+    (.mul (.mul (.mul (.var 0) (.var 0)) (.var 0)) (.sub (.mul (.const 17) (.var 0)) (.const 8))) <;> rfl
+
 -- ===========================================================================
--- Axiom audit on all 32 theorems (expect 0 sorryAx, 0 Classical.choice)
+-- Axiom audit on all 33 theorems (expect 0 sorryAx, 0 Classical.choice)
 -- ===========================================================================
 #print axioms t01_hermite_spectral_identity
 #print axioms t02_hermite_spectral_nonneg
@@ -731,5 +744,6 @@ theorem t32_conference_vs_grover_l4_ordering :
 #print axioms t30_ew_n14_strict_bifurcation_check
 #print axioms t31_barba_n13_exact_bounds
 #print axioms t32_conference_vs_grover_l4_ordering
+#print axioms t33_ew_universal_l4_secant_bifurcation
 
 end BarbaEhlichWojtas

@@ -30,3 +30,4 @@
 'BarbaEhlichWojtas.t30_ew_n14_strict_bifurcation_check' does not depend on any axioms
 'BarbaEhlichWojtas.t31_barba_n13_exact_bounds' does not depend on any axioms
 'BarbaEhlichWojtas.t32_conference_vs_grover_l4_ordering' does not depend on any axioms
+'BarbaEhlichWojtas.t33_ew_universal_l4_secant_bifurcation' depends on axioms: [propext, Quot.sound]

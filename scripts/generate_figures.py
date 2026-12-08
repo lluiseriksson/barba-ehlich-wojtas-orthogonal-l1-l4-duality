@@ -135,7 +135,7 @@ def make_fig2_o6_bifurcation_and_l4_landscape():
 
     # Panel (b): Exact ||O||_4^4 landscape across all dimensions N = 2..16
     ns_had = [2, 4, 8, 12, 16]
-    ax2.scatter(ns_had, [1.0] * len(ns_had), s=55, color="#059669", marker="s", zorder=6, label=r"$N \equiv 0(\mathrm{mod}\;4)$ Hadamard ($1$)")
+    ax2.scatter(ns_had, [1.0] * len(ns_had), s=55, color="#059669", marker="s", zorder=6, label=r"Hadamard $N=2$ & $N \equiv 0(\mathrm{mod}\;4)$ ($1$)")
 
     ns_conf = [6, 10, 14]
     ax2.plot(ns_conf, [n / (n - 1) for n in ns_conf], "D-", color="#1d4ed8", lw=1.8, ms=6.0, zorder=6,
